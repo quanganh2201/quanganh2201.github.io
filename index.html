@@ -243,7 +243,7 @@
       <p class="subtitle">Robotics Researcher · VinMotion</p>
       <p>
         I'm a robotics researcher at VinMotion in Hanoi, working on deep reinforcement learning for humanoid
-        locomotion, motion imitation and recovery, and on getting those policies to run on real robots.
+        locomotion, motion imitation, fall recovery and acrobatic aerial maneuvers, and on getting those policies to run on real robots.
       </p>
       <p>
         I received my B.Sc. in Mechatronics Engineering from
@@ -255,7 +255,9 @@
       <h2 class="sec" style="margin-top:30px">latest news</h2>
       <div class="news">
         <table>
-          <tr><th>2026</th><td>Our paper <a href="https://ukemi-safefall.github.io/" target="_blank" rel="noopener">Ukemi-SafeFall</a> was accepted to IEEE-RAS Humanoids 2026 (co-first author). Also under review: <a href="https://humanoid-research.github.io/AR-FlowZ/" target="_blank" rel="noopener">AR-FlowZ</a> (ICRA 2027).</td></tr>
+          <tr><th>2026</th><td>Our paper <a href="https://humanoid-research.github.io/GLASS/" target="_blank" rel="noopener">GLASS</a> on humanoid aerial maneuvers (flips, kip-ups) is under review at L4DC 2027.</td></tr>
+          <tr><th>2026</th><td><a href="https://ukemi-safefall.github.io/" target="_blank" rel="noopener">Ukemi-SafeFall</a> was selected for an <b>oral presentation</b> at IEEE-RAS Humanoids 2026 (co-first author).</td></tr>
+          <tr><th>2026</th><td><a href="https://humanoid-research.github.io/AR-FlowZ/" target="_blank" rel="noopener">AR-FlowZ</a> is under review at ICRA 2027.</td></tr>
           <tr><th>Jun 2025</th><td>Our paper on robot-arm object tracking with deep RL was published in MM Science Journal.</td></tr>
           <tr><th>May 2025</th><td>I joined VinMotion as a Robotics Researcher.</td></tr>
           <tr><th>Oct 2024</th><td>Our paper on stereo-camera obstacle avoidance with deep RL was published in MM Science Journal.</td></tr>
@@ -289,16 +291,46 @@
 
     <article class="pub">
       <div class="preview">
+        <a class="media vid" href="https://humanoid-research.github.io/GLASS/assets/video/double_cito.mp4"
+           data-mp4="https://humanoid-research.github.io/GLASS/assets/video/double_cito.mp4" data-cap="GLASS: humanoid double backflip" aria-label="Play GLASS double backflip video">
+          <video muted loop playsinline preload="metadata" poster="https://humanoid-research.github.io/GLASS/assets/video/mini_policy_double-poster.jpg?v=5" src="https://humanoid-research.github.io/GLASS/assets/video/mini_policy_double.mp4?v=5"></video>
+        </a>
+        <span class="abbr">L4DC '27</span>
+      </div>
+      <div>
+        <div class="title">GLASS: Generative Latent-Space Synthesis for Humanoid Aerial Maneuvers</div>
+        <div class="authors"><em>Quang Anh Vu</em> et al.</div>
+        <div class="periodical">Learning for Dynamics and Control Conference (L4DC), 2027 <span class="status">under review</span></div>
+        <div class="btns">
+          <button class="btn" type="button" aria-expanded="false" aria-controls="abs-glass" data-abs="abs-glass">Abs</button>
+          <a class="btn" href="https://humanoid-research.github.io/GLASS/" target="_blank" rel="noopener">Website</a>
+          <a class="btn vid" href="https://humanoid-research.github.io/GLASS/assets/video/double_cito.mp4" data-mp4="https://humanoid-research.github.io/GLASS/assets/video/double_cito.mp4" data-cap="GLASS: humanoid double backflip">Video</a>
+          <a class="btn" href="https://humanoid-research.github.io/GLASS/sim/index.html" target="_blank" rel="noopener">Demo</a>
+        </div>
+        <div class="abstract" id="abs-glass">
+          Humanoid aerial maneuvers learned without any motion capture. GLASS invents the motion and contact timing with 2D
+          contact-implicit trajectory optimization (CITO), makes it feasible on the full 3D robot with MuJoCo-in-the-loop direct
+          shooting under torque–speed limits (DSMS), and learns it as a latent tracking policy (one 256-D latent per 20 ms frame)
+          that runs on the real control stack; CEM take-off/landing corrections are distilled into the student via DAgger from a
+          privileged teacher. Across four humanoids (MiniMotion, Unitree G1, EngineAI T800, R1; 23–29 joints) it produces back, front
+          and side flips, kip-ups and double backflips (714° from a 1.3 m platform on MiniMotion), validated sim-to-sim and robust to
+          low friction, IMU bias, pushes, actuation delay and reduced torque limits.
+        </div>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="preview">
         <a class="media vid" href="https://www.youtube.com/watch?v=0mSTzB2-krI&amp;t=4s"
            data-yt="0mSTzB2-krI" data-start="4" data-end="22" data-cap="Ukemi-SafeFall: hardware demo" aria-label="Play Ukemi-SafeFall hardware demo">
           <video muted loop playsinline preload="metadata" src="https://ukemi-safefall.github.io/videos/roll_from_platform.mp4"></video>
         </a>
-        <span class="abbr">Humanoids '26</span>
+        <span class="abbr">Humanoids '26 · Oral</span>
       </div>
       <div>
         <div class="title">Ukemi-SafeFall: An Ukemi-inspired Injury-Aware Falling and Recovery</div>
         <div class="authors">Anh Duc Tran*, <em>Anh-Quang Vu</em>*, Loc Pham, Trong Hieu Nguyen, Chuong Nguyen Le, Quang Huy Dao, Hoang Vu Dao, Van-Truong Nguyen, Chuong Nguyen, Pham Tuyen Le, Quan Nguyen <span class="status">(*equal contribution)</span></div>
-        <div class="periodical">IEEE-RAS 25th International Conference on Humanoid Robots (Humanoids), 2026 <span class="status">accepted</span></div>
+        <div class="periodical">IEEE-RAS 25th International Conference on Humanoid Robots (Humanoids), 2026 <span class="status">accepted · oral</span></div>
         <div class="btns">
           <button class="btn" type="button" aria-expanded="false" aria-controls="abs-ukemi" data-abs="abs-ukemi">Abs</button>
           <a class="btn" href="https://ukemi-safefall.github.io/" target="_blank" rel="noopener">Website</a>
